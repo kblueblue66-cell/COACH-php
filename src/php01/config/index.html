@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form action="result.php" method="POST">
+        <label>お名前：<input type="text" name="my_name"></label>
+        <br>
+        ご希望商品：
+        <input type="radio" name="choices" value="Aセット">Aセット
+        <input type="radio" name="choices" value="Bセット">Bセット
+        <input type="radio" name="choices" value="Cセット">Cセット
+<!--type="radio": 複数の中から一つだけを選択させるためのボタンです。
+
+name="choices": すべてのラジオボタンで同じ名前（choices）が使われています。これにより、これらが一つのグループと認識され、ユーザーはA、B、Cのいずれか一つしか選べなくなります。
+
+value="...": 選択されたときに、サーバーへ送信される具体的な値です。例えば「Aセット」を選んだ場合、サーバーにはchoices=Aセットというデータが送られます。
+画面に表示するテキストは、通常、フィールドの外側に記述します。
+-->
+        <br>
+        <label for="number_submit">注文数：</label>
+        <input type="number" id="number_submit" name="number" min="1" max="10" value="" step="1">
+<!--for属性とid属性で関連付ける（明示的な関連付け）
+メリット
+クリック可能範囲の拡大（ユーザビリティ向上）
+labelのテキストをクリックするだけで、対応する入力フィールドにフォーカスが移るようになります。
+
+テキストボックスや数値入力: labelをクリックすると、カーソルがフィールド内に移動します。
+
+ラジオボタンやチェックボックス: labelをクリックすると、ボタンそのものが選択/解除されます。特に小さなチェックボックスなどは、テキスト部分もクリックできると非常に便利です。
+
+2. スクリーンリーダーへの対応（アクセシビリティ向上）
+視覚に障害を持つユーザーが利用するスクリーンリーダー（画面読み上げソフトウェア）は、labelタグによって、どの説明文がどの入力フィールドに対応しているかを正確に把握できます。
+
+labelが正しく関連付けられていない場合、スクリーンリーダーは「テキストボックス」としか読み上げられず、ユーザーは何を入力すれば良いか分かりません。
+
+正しく関連付けられていれば、「お名前：テキストボックス」のように読み上げられ、フォームの操作が容易になります。
+
+3. タッチデバイスでの操作性向上
+スマートフォンやタブレットなどのタッチデバイスでは、入力フィールドが小さい場合があり、labelを含めた広い領域をタップできることで、誤操作を防ぎ、入力がしやすくなります。
+-->
+        <br>
+        <input type="submit" name="submit" value="送信完了">
+    </form>
+</body>
+</html>
